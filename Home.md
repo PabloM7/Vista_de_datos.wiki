@@ -21,3 +21,12 @@ Big data es “un término que describe el gran volumen de datos, tanto estructu
 Hoy en día la internet ha facilitado la acogida al concepto básico del big data el cual consiste en la transferencia de datos a gran escala.
 Así mismo el termino alude al enorme crecimiento y acceso a la información siempre autorizada. De acuerdo con (Gil, 2016): “Se refiere a las gigantescas cantidades de información digital controlada por compañías, autoridades y otras organizaciones, y que están sujetas a un análisis extenso basado en el uso de algoritmos”.
 Se centra en abarcar grandes cantidades de información para luego centrarse en un punto exacto y analizar detalladamente esa información, básicamente moverse de los más grande hacia lo más pequeño.
+
+# Apache Spark
+De acuerdo con (Попов & Замараев, 2020):
+“Apache Spark es un sistema informático distribuido de código abierto y de uso general que se utiliza para Big data para análisis estadístico. 
+Spark tiene la capacidad de completar trabajos sustancialmente más rápido que las herramientas de big data tales como (Apache Hadoop), debido a su almacenamiento en caché en memoria y la ejecución optimizada de consultas. Spark proporciona API de desarrollo para Python, Java, Scala y R. Además del marco informático principal, Spark
+proporciona aprendizaje automático, SQL, análisis de gráficos y bibliotecas de transmisión” p(39-53).
+También podemos definir Apache como un Framework de computación en Cluster Open source. Esto ultimo se refiere a que es un código de acceso abierto.
+
+![](https://storage.googleapis.com/icemdweb-wp-uploads/2018/10/9b7e1b03-spark_0.png)
