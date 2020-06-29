@@ -24,7 +24,7 @@ Se centra en abarcar grandes cantidades de información para luego centrarse en 
 
 # Apache Spark
 De acuerdo con (Попов & Замараев, 2020):
-“Apache Spark es un sistema informático distribuido de código abierto y de uso general que se utiliza para Big data para análisis estadístico. 
+### “Apache Spark es un sistema informático distribuido de código abierto y de uso general que se utiliza para Big data para análisis estadístico. 
 Spark tiene la capacidad de completar trabajos sustancialmente más rápido que las herramientas de big data tales como (Apache Hadoop), debido a su almacenamiento en caché en memoria y la ejecución optimizada de consultas. Spark proporciona API de desarrollo para Python, Java, Scala y R. Además del marco informático principal, Spark
 proporciona aprendizaje automático, SQL, análisis de gráficos y bibliotecas de transmisión” p(39-53).
 También podemos definir Apache como un Framework de computación en Cluster Open source. Esto ultimo se refiere a que es un código de acceso abierto.
@@ -33,7 +33,7 @@ También podemos definir Apache como un Framework de computación en Cluster Ope
 
 # EDA
 Según (Rue, 2019) nos menciona : 
-El objetivo de este análisis es explorar, describir, resumir y visualizar la naturaleza de los datos recogidos en las variables aleatorias del proyecto o investigación de interés, mediante la aplicación de técnicas simples de resumen de datos y métodos gráficos sin asumir asunciones para su interpretación.
+### "El objetivo de este análisis es explorar, describir, resumir y visualizar la naturaleza de los datos recogidos en las variables aleatorias del proyecto o investigación de interés, mediante la aplicación de técnicas simples de resumen de datos y métodos gráficos sin asumir asunciones para su interpretación."
 El EDA es un previo e imprescindible a la hora de comprender los datos con los cuales se trabajará e implementar un metodología acorde al proyecto o trabajo.
 
 ![](https://lh3.googleusercontent.com/proxy/Ig_aiVCzsLmD3afIWWFmHsJI6p33Soov7kTSYhWo5NSp42fUireIApN7kmccd_D4qqxHbxHjPfcd_fk0Q0Mvtxx9tL2gb42IN7BjloC3RUZcBacKJar1Hpvw2ukEfcc2G2lMA1piAltxJFeNCEK5dKE)
