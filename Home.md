@@ -14,3 +14,10 @@ Herramientas A Usar: DataBricks, Spark, Apache Zeppelin
 A continuación dentro de la siguiente wiki exploraremos los conceptos y temas referentes al proyecto que estamos realizando
 
 # Big data
+
+Comencemos por dar un concepto para adentrarnos al tema de Big Data. Según (Group, 2018) :
+Big data es “un término que describe el gran volumen de datos, tanto estructurados como no estructurados, que inundan los negocios cada día. Pero no es la cantidad de datos lo que es importante. Lo que importa con el Big Data es lo que las organizaciones hacen con los datos. Big Data se puede analizar para obtener ideas que conduzcan a mejores decisiones y movimientos de negocios estratégicos p(1).
+
+Hoy en día la internet ha facilitado la acogida al concepto básico del big data el cual consiste en la transferencia de datos a gran escala.
+Así mismo el termino alude al enorme crecimiento y acceso a la información siempre autorizada. De acuerdo con (Gil, 2016): “Se refiere a las gigantescas cantidades de información digital controlada por compañías, autoridades y otras organizaciones, y que están sujetas a un análisis extenso basado en el uso de algoritmos”.
+Se centra en abarcar grandes cantidades de información para luego centrarse en un punto exacto y analizar detalladamente esa información, básicamente moverse de los más grande hacia lo más pequeño.
