@@ -16,7 +16,7 @@ A continuación dentro de la siguiente wiki exploraremos los conceptos y temas r
 # Big data
 
 Comencemos por dar un concepto para adentrarnos al tema de Big Data. Según (Group, 2018) :
-Big data es “un término que describe el gran volumen de datos, tanto estructurados como no estructurados, que inundan los negocios cada día. Pero no es la cantidad de datos lo que es importante. Lo que importa con el Big Data es lo que las organizaciones hacen con los datos. Big Data se puede analizar para obtener ideas que conduzcan a mejores decisiones y movimientos de negocios estratégicos p(1).
+### Big data es “un término que describe el gran volumen de datos, tanto estructurados como no estructurados, que inundan los negocios cada día. Pero no es la cantidad de datos lo que es importante. Lo que importa con el Big Data es lo que las organizaciones hacen con los datos. Big Data se puede analizar para obtener ideas que conduzcan a mejores decisiones y movimientos de negocios estratégicos p(1).
 
 Hoy en día la internet ha facilitado la acogida al concepto básico del big data el cual consiste en la transferencia de datos a gran escala.
 Así mismo el termino alude al enorme crecimiento y acceso a la información siempre autorizada. De acuerdo con (Gil, 2016): “Se refiere a las gigantescas cantidades de información digital controlada por compañías, autoridades y otras organizaciones, y que están sujetas a un análisis extenso basado en el uso de algoritmos”.
@@ -37,3 +37,10 @@ El objetivo de este análisis es explorar, describir, resumir y visualizar la na
 El EDA es un previo e imprescindible a la hora de comprender los datos con los cuales se trabajará e implementar un metodología acorde al proyecto o trabajo.
 
 ![](https://lh3.googleusercontent.com/proxy/Ig_aiVCzsLmD3afIWWFmHsJI6p33Soov7kTSYhWo5NSp42fUireIApN7kmccd_D4qqxHbxHjPfcd_fk0Q0Mvtxx9tL2gb42IN7BjloC3RUZcBacKJar1Hpvw2ukEfcc2G2lMA1piAltxJFeNCEK5dKE)
+
+# Referencias 
+Gil, E. (2016). Big data, privacidad y protección de datos. In Agencia Estatal Boletín Oficial del Estado (Issue June 2016). https://www.researchgate.net/profile/Elena_Gil_Gonzalez/publication/324831404_Big_data_privacidad_y_proteccion_de_datos/links/5ae608220f7e9b9793c79b21/Big-data-privacidad-y-proteccion-de-datos.pdf
+Group, P. D. (2018). Big Data. Powerdata. https://www.powerdata.es/big-data
+Rue, M. (2019). EDA. http://www.helixbios.com/analisis-exploratorio-de-datos
+Попов, С. Е., & Замараев, Р. Ю. (2020). Быстрый алгоритм классификации сейсмических событий на базе распределенных вычислений Apache Spark. Программирование, 1, 39–53. https://doi.org/10.31857/s0132347420010057
+
