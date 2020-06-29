@@ -11,4 +11,6 @@ Asignatura: Programacion Avanzada
 
 Herramientas A Usar: DataBricks, Spark, Apache Zeppelin
 
-Big data
+A continuación dentro de la siguiente wiki exploraremos los conceptos y temas referentes al proyecto que estamos realizando
+
+# Big data
