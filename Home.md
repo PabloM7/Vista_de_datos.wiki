@@ -30,3 +30,10 @@ proporciona aprendizaje automático, SQL, análisis de gráficos y bibliotecas d
 También podemos definir Apache como un Framework de computación en Cluster Open source. Esto ultimo se refiere a que es un código de acceso abierto.
 
 ![](https://storage.googleapis.com/icemdweb-wp-uploads/2018/10/9b7e1b03-spark_0.png)
+
+# EDA
+Según (Rue, 2019) nos menciona : 
+El objetivo de este análisis es explorar, describir, resumir y visualizar la naturaleza de los datos recogidos en las variables aleatorias del proyecto o investigación de interés, mediante la aplicación de técnicas simples de resumen de datos y métodos gráficos sin asumir asunciones para su interpretación.
+El EDA es un previo e imprescindible a la hora de comprender los datos con los cuales se trabajará e implementar un metodología acorde al proyecto o trabajo.
+
+![](https://lh3.googleusercontent.com/proxy/Ig_aiVCzsLmD3afIWWFmHsJI6p33Soov7kTSYhWo5NSp42fUireIApN7kmccd_D4qqxHbxHjPfcd_fk0Q0Mvtxx9tL2gb42IN7BjloC3RUZcBacKJar1Hpvw2ukEfcc2G2lMA1piAltxJFeNCEK5dKE)
