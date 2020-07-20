@@ -46,6 +46,5 @@ Gil, E. (2016). Big data, privacidad y protección de datos. In Agencia Estatal 
 Group, P. D. (2018). Big Data. Powerdata. https://www.powerdata.es/big-data
 Rue, M. (2019). EDA. http://www.helixbios.com/analisis-exploratorio-de-datos
 Попов, С. Е., & Замараев, Р. Ю. (2020). Быстрый алгоритм классификации сейсмических событий на базе распределенных вычислений Apache Spark. Программирование, 1, 39–53. https://doi.org/10.31857/s0132347420010057
-
 Duque-Jaramillo, J.C. y Villa-Enciso, E.M. (2016). Big Data: desarrollo, avance y aplicación en las organizaciones de la era de la información. Revista CEA, 2(4), 27-45.
 
