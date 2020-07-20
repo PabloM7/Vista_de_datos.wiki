@@ -22,6 +22,9 @@ Hoy en día la internet ha facilitado la acogida al concepto básico del big dat
 Así mismo el termino alude al enorme crecimiento y acceso a la información siempre autorizada. De acuerdo con (Gil, 2016): “Se refiere a las gigantescas cantidades de información digital controlada por compañías, autoridades y otras organizaciones, y que están sujetas a un análisis extenso basado en el uso de algoritmos”.
 Se centra en abarcar grandes cantidades de información para luego centrarse en un punto exacto y analizar detalladamente esa información, básicamente moverse de los más grande hacia lo más pequeño.
 
+El Big Data ha visto un aumento en su uso del día a día ya que las empresas constantemente hacen uso de grandes bases de datos, lo que conlleva a la necesidad de software especializado que les permita manejar toda la nueva información que entra de manera constante a sus sistemas.
+Segun Duque-Jaramillo, J.C. y Villa-Enciso, E.M. (2016): "La importancia del Big Data radica no solo en la facilidad de manejo del volumen de los datos (como el nombre Big Data podría hacer presuponer), sino en la variedad de los mismos: «los nuevos tipos de datos como voz, texto, ficheros de blogs, imágenes o videos, son los que tienen más potencial para ser analizados bajo iniciativas de Big Data»"
+
 # Apache Spark
 De acuerdo con (Попов & Замараев, 2020):
 ### “Apache Spark es un sistema informático distribuido de código abierto y de uso general que se utiliza para Big data para análisis estadístico. 
