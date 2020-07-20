@@ -32,6 +32,8 @@ Spark tiene la capacidad de completar trabajos sustancialmente más rápido que 
 proporciona aprendizaje automático, SQL, análisis de gráficos y bibliotecas de transmisión” p(39-53).
 También podemos definir Apache como un Framework de computación en Cluster Open source. Esto ultimo se refiere a que es un código de acceso abierto.
 
+El proyecto Spark fue iniciado por Matei Zaharia en la Universidad de California en Belkerey en el 2009 como trabajo de su tesis doctoral y paso a ser de código abierto en 2010. En 2013 los principales investigadores que habían presentado el proyecto fundaron DataBricks, la empresa que se encarga de la coordinación y hoja de ruta de Spark. Ese mismo año, el proyecto entro a formar parte de la Apache Software Foundation.(Macías, M., Gómez, M., Tous, R., & Torres, J., 2016)
+
 ![](https://storage.googleapis.com/icemdweb-wp-uploads/2018/10/9b7e1b03-spark_0.png)
 
 # EDA
@@ -47,4 +49,5 @@ Group, P. D. (2018). Big Data. Powerdata. https://www.powerdata.es/big-data
 Rue, M. (2019). EDA. http://www.helixbios.com/analisis-exploratorio-de-datos
 Попов, С. Е., & Замараев, Р. Ю. (2020). Быстрый алгоритм классификации сейсмических событий на базе распределенных вычислений Apache Spark. Программирование, 1, 39–53. https://doi.org/10.31857/s0132347420010057
 Duque-Jaramillo, J.C. y Villa-Enciso, E.M. (2016). Big Data: desarrollo, avance y aplicación en las organizaciones de la era de la información. Revista CEA, 2(4), 27-45.
+Macías, M., Gómez, M., Tous, R., & Torres, J. (2016). Introducción a Apache Spark. Editorial UOC.
 
