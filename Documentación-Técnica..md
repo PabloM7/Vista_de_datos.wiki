@@ -1,2 +1,23 @@
 ### Introducción
+Proyecto de análisis y visualización de Programación Avanzada de la carrera de Ciencias de la Computación de la UTPL.
+El principal objetivo del proyecto es el análisis exploratorio de datos (EDA) en base a datos coleccionados referentes a una encuesta del empleo en el Ecuador.
+Dentro del mismo realizamos el análisis mediante herramientas tales como Apache Spark, Apache Zepellin y Databricks.
+Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del dataset y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear visualizaciones que muestren de mejor manero los resultados de nuestro análisis al dataset.
+### Carga del Dataset.
+**val data = spark** -
+Creación de una variable para comenzar la carga del dataset
+
+**.read** - 
+Se utiliza el método *read* para leer el archivo.
  
+**.option("InferSchema","true")** -
+Se procede a enviar varias opciones para la lectura del archivo, en este caso se procede a inferir el esquema.
+
+**.option("header","true")** -
+Mediante esta linea aparecerán los títulos de cada columna en la carga del archivo.
+
+**.option("delimiter","\t")** - 
+Especificamos como se encuentra delimitado el archivo para evitar errores en la carga del archivo ya sea una ',' , ';' o un espacio(\t).
+
+**.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** -
+Finalmente colocamos la dirección donde se encuentra almacenado el archivo
