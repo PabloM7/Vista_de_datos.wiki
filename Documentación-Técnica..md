@@ -21,3 +21,34 @@ Especificamos como se encuentra delimitado el archivo para evitar errores en la 
 
 **.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** -
 Finalmente colocamos la dirección donde se encuentra almacenado el archivo
+
+### Definir el esquema.
+
+**import org.apache.spark.sql.types._**
+
+**val myDataSchema = StructType(Array(**
+
+**StructField("id", IntegerType, true),**
+
+### Combinar el esquema
+
+.schema(myDataSchema)
+
+### Sentencias.
+**data.show** - 
+Mediante esta sentencia podemos mostrar todos los datos del dataset de manera general.
+
+**data.select("nombre de la columna").show**
+
+**data.select("nombre de la columna").distinct().show**
+
+**data.select("nombre de la columna").groupBy("nombre de la columna").count().show(false)**
+
+**data.select("nombre de la columna").groupBy("nombre de la columna").count().sort($"count".desc).show(false)**
+
+**data.groupBy("nombre de la columna").count**
+
+**data.groupBy("nombre de la columna").count().sort(desc("nombre de la columna")).show(false)**
+
+**val dfIngresoLaboral = data.select("nombre columna").where($"nombre columna".isNotNull)**
+
