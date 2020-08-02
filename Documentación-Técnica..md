@@ -4,6 +4,11 @@ El principal objetivo del proyecto es el análisis exploratorio de datos (EDA) e
 Dentro del mismo realizamos el análisis mediante herramientas tales como Apache [Spark](https://spark.apache.org/downloads.html), Apache [Scala](https://docs.scala-lang.org/es/tour/tour-of-scala.html), [Zepellin](https://zeppelin.apache.org/) y [Databricks](https://community.cloud.databricks.com/).
 
 Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del [dataset](http://aplicaciones3.ecuadorencifras.gob.ec/BIINEC-war/index.xhtml;jsessionid=z3VoCRLGAjTpKeMEWrt0aAdI.undefined)y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear [visualizaciones](https://infogram.com/page/choose-the-right-chart-data-visualization) que muestren de mejor manero los resultados de nuestro análisis al dataset.
+
+## Nota
+
+El presente proyecto fue realizado en Databricks community, el cual tienen mucha semejanza con Apache Zepellin variando en algunas sentencias las cuales se indicaran a continuacion.
+
 ## Carga del Dataset. &#x1F539;
 
 **val data = spark** //Todo el dataset se almacena en una variable. 
@@ -145,7 +150,9 @@ Dentro del dataset nos encontramos con las columnas cantón y provincia las cual
 
 **1-** Realizamos los mismos paso desde lectura hasta la carga del Dataset.
 
-Como no disponemos informacion sobre los codigos y sus nombres deberemos encontralos [aqui](http://web.educacion.gob.ec/CNIE/pdf/Anexo%20con%20Codificacion.pdf) y deberemos exportar esos datos a un excel referente a los nombres y codigos.   
+Como no disponemos informacion sobre los codigos y sus nombres deberemos encontralos [aqui](http://web.educacion.gob.ec/CNIE/pdf/Anexo%20con%20Codificacion.pdf) y deberemos exportar esos datos a un excel(los archivos también se encuentran dentro del proyecto en git-hub) referente a los nombres y códigos.
+
+**2-** Cargamos los archivos en el entorno    
 
 ## Consultas para la exposición (archivo: Exposicion_final) &#x1F539; 
 
