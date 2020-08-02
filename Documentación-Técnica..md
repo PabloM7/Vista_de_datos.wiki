@@ -5,7 +5,7 @@ Dentro del mismo realizamos el análisis mediante herramientas tales como Apache
 
 Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del [dataset](http://aplicaciones3.ecuadorencifras.gob.ec/BIINEC-war/index.xhtml;jsessionid=z3VoCRLGAjTpKeMEWrt0aAdI.undefined)y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear [visualizaciones](https://infogram.com/page/choose-the-right-chart-data-visualization) que muestren de mejor manero los resultados de nuestro análisis al dataset.
 
-## Nota
+## Nota &#x1F538;
 
 El presente proyecto fue realizado en Databricks community, el cual tienen mucha semejanza con Apache Zepellin variando en algunas sentencias las cuales se indicaran a continuacion.
 
@@ -144,7 +144,7 @@ import org.apache.spark.sql.types._
 
 **data.groupBy("nombre columna").pivot("nombre columna").max("nombre columna").orderBy("nombre columna").show(false)** - Se agrupa una parte del dataset y se realiza un pivot para combinarlos, se muestra la columna con el valor más alto y se ordena en base a una columna 
 
-## Reemplazar Provincias y Cantones
+## Reemplazar Provincias y Cantones &#x1F539;
 
 Dentro del dataset nos encontramos con las columnas cantón y provincia las cuales se encuentra únicamente como códigos, esto nos representara un problema a la hora de realizar consultas y visualizaciones, por lo tanto la mejor opción sera reemplazarlos por sus respectivos nombres.
 
@@ -152,8 +152,50 @@ Dentro del dataset nos encontramos con las columnas cantón y provincia las cual
 
 Como no disponemos informacion sobre los codigos y sus nombres deberemos encontralos [aqui](http://web.educacion.gob.ec/CNIE/pdf/Anexo%20con%20Codificacion.pdf) y deberemos exportar esos datos a un excel(los archivos también se encuentran dentro del proyecto en git-hub) referente a los nombres y códigos.
 
-**2-** Cargamos los archivos en el entorno    
+**2-** Cargamos los archivos en el entorno
 
+Provincias
+
+**val provinces = spark** 
+
+  **.read**
+
+  **.option("InferSchema","true")**
+
+  **.option("header","true")**
+
+  **.option("delimiter","\t")**
+
+  **.csv("/FileStore/tables/provincias.csv")** 
+
+Cantones
+
+**val cantones = spark**
+
+  **.read**
+
+  **.option("InferSchema","true")**
+
+  **.option("header","true")**
+
+  **.option("delimiter","\t")**
+
+  **.csv("/FileStore/tables/cantones.csv")**
+
+**3-** Utilizamos la funciones inner para combinar las columnas.
+
+val Innerprovinces = data.join(provinces, datas("provincia") === provinces("codigoprov"), "inner")
+
+val Innercantones = data.join(cantones, data("canton") === cantones("idcanton"), "inner")
+
+**4-** Eliminamos las columnas que se encuentran de sobra.
+
+val dataf = Innerprovinces.drop("provincia")
+
+val dataf = Innercantones.drop("idcanton")  
+
+Finalmente se añadirán estas nuevas columnas al Dataset.
+ 
 ## Consultas para la exposición (archivo: Exposicion_final) &#x1F539; 
 
 
