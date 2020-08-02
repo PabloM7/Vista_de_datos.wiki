@@ -27,6 +27,8 @@ De estos tres resultados obtenidos y tras recalcar su importancia sus trabajos l
 ### ¿Cual es la provincia que mas participantes aporta a la encuesta?
 El resultado obtenido fue la provincia del Guayas, tras una breve investigación también averiguamos que es la provincia más poblada del Ecuador con  casi 25% de los habitantes totales del país, con esta información decidimos que vale la pena centrar algunas consultas en torno a esta provincia. La base de este razonamiento es que al tener un mayor numero de datos con los cuales trabajar, podemos incrementar la consistencia y variedad de los resultados obtenidos.
 
+
+
 ### ¿Cuantos trabajadores menores de 18 existen en la encuesta?
 Es algo muy común preocuparse cuando los trabajadores son menores de edad, por lo nosotros quisimos mediante esta consulta obtener el numero de trabajadores menores de 18 años y obtuvimos los siguientes resultados(18186), los cuales se encuentran repartidos de la siguiente manera.
 
