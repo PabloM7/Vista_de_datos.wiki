@@ -148,56 +148,113 @@ import org.apache.spark.sql.types._
 
 Dentro del dataset nos encontramos con las columnas cantón y provincia las cuales se encuentra únicamente como códigos, esto nos representara un problema a la hora de realizar consultas y visualizaciones, por lo tanto la mejor opción sera reemplazarlos por sus respectivos nombres.
 
-**1-** Realizamos los mismos paso desde lectura hasta la carga del Dataset.
+**1- Realizamos los mismos paso desde lectura hasta la carga del Dataset.**
 
 Como no disponemos informacion sobre los codigos y sus nombres deberemos encontralos [aqui](http://web.educacion.gob.ec/CNIE/pdf/Anexo%20con%20Codificacion.pdf) y deberemos exportar esos datos a un excel(los archivos también se encuentran dentro del proyecto en git-hub) referente a los nombres y códigos.
 
-**2-** Cargamos los archivos en el entorno
+**2- Cargamos los archivos en el entorno**
 
 Provincias
 
-**val provinces = spark** 
+val provinces = spark
 
-  **.read**
+  .read
 
-  **.option("InferSchema","true")**
+  .option("InferSchema","true")
 
-  **.option("header","true")**
+  .option("header","true")
 
-  **.option("delimiter","\t")**
+  .option("delimiter","\t")
 
-  **.csv("/FileStore/tables/provincias.csv")** 
+  .csv("/FileStore/tables/provincias.csv") 
 
 Cantones
 
-**val cantones = spark**
+val cantones = spark
 
-  **.read**
+  .read
 
-  **.option("InferSchema","true")**
+  .option("InferSchema","true")
 
-  **.option("header","true")**
+  .option("header","true")
 
-  **.option("delimiter","\t")**
+  .option("delimiter","\t")
 
-  **.csv("/FileStore/tables/cantones.csv")**
+  .csv("/FileStore/tables/cantones.csv")
 
-**3-** Utilizamos la funciones inner para combinar las columnas.
+**3- Utilizamos la funciones inner para combinar las columnas**
 
 val Innerprovinces = data.join(provinces, datas("provincia") === provinces("codigoprov"), "inner")
 
 val Innercantones = data.join(cantones, data("canton") === cantones("idcanton"), "inner")
 
-**4-** Eliminamos las columnas que se encuentran de sobra.
+**4- Eliminamos las columnas que se encuentran de sobra.**
 
 val dataf = Innerprovinces.drop("provincia")
 
 val dataf = Innercantones.drop("idcanton")  
 
 Finalmente se añadirán estas nuevas columnas al Dataset.
+
+## Visualizaciones
+
+Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opción (display) la cual nos permitirá insertar las tablas dinámicas y gráficas.
+
+**display(sentencia)** 
  
 ## Consultas para la exposición (archivo: Exposicion_final) &#x1F539; 
 
+### Cuantas personas que trabajan para las Fuerzas armadas tienen un  titulo de bachiller?
+
+//Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val fuerzas = data.select("grupo_ocupacion","nivel_de_instruccion")**
+
+//Aplicamos un condicional where para seleccionar las Fuerzas Armadas y su nivel de Instruccion
+
+//Agrupamos por grupo_ocupacion y realizamos un count para obtener el resultado.
+
+**fuerzas.where($"grupo_ocupacion" === "10 - Fuerzas Armadas" && $"nivel_de_instruccion" ==="06 - Secundaria").groupBy("grupo_ocupacion").count.show(false)**
+
+### Cuantas personas dedicadas a la Agricultura, ganadería caza y silvicultura y pesca tienen ingresos mayores al salario básico?
+
+//Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val ramas = data.select("rama_actividad","ingreso_laboral")**
+
+//Aplicamos un condicional where para seleccionar la agricultura y el nivel de ingreso
+
+//Agrupamos por rama_actividad y realizamos un count para obtener el resultado.
+
+**ramas.where($"rama_actividad" === "01 - A. Agricultura, ganadería caza y silvicultura y pesca"&& $"ingreso_laboral" >= 400).groupBy("rama_actividad").count.show(false)**
+
+### Cuantas personas dedicadas a la Agricultura, ganadería caza y silvicultura y pesca no tienen ingreso laboral fijo?
+
+//Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val ramas = data.select("rama_actividad","ingreso_laboral")**
+
+//Aplicamos un condicional where para seleccionar la agricultura y el nivel de ingreso, en este caso nulo
+
+//Agrupamos por rama_actividad y realizamos un count para obtener el resultado.
+
+**ramas.where($"rama_actividad" === "01 - A. Agricultura, ganadería caza y silvicultura y pesca"&& 
+$"ingreso_laboral".isNull).groupBy("rama_actividad").count.show(false)**
+
+### Cual es la provincia con más participantes dentro de la encuesta?
+
+////Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val encuesta = dataf.select("id","nombreprov")**
+
+//Agrupamos el dataframe con nombreprovincia y realizamos un count junto al numero de id
+
+**encuesta.groupBy("nombreprov").count.orderBy(desc("count")).show(1)** // Con el show(1) mostraremos el resultado más alto al estar en orden descendente.
+
+### Cual es el porcentaje de trabajadores menores a 18 años?
+**val trabajadores = dataf.select("edad").where($"edad"<18)** //Seleccionamos la columna para el dataframe y realizamos un condicional 
+
+**val por_trabajdores = (trabajadores.count/dataf.count.toDouble)*100** // Realizamos un count de la columna y los dividimos para un count completo del dataset, tambien se debe trasnformar el resultado en double ya que trabajamos con porcentajes.
 
 
 
