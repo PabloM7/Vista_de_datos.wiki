@@ -1,15 +1,15 @@
-## Introducción &#x1F539;
+## Introducción
 Proyecto de análisis y visualización de Programación Avanzada de la carrera de Ciencias de la Computación de la UTPL.
 El principal objetivo del proyecto es el análisis exploratorio de datos (EDA) en base a datos coleccionados referentes a una encuesta del empleo en el Ecuador.
 Dentro del mismo realizamos el análisis mediante herramientas tales como Apache [Spark](https://spark.apache.org/downloads.html), Apache [Scala](https://docs.scala-lang.org/es/tour/tour-of-scala.html), [Zepellin](https://zeppelin.apache.org/) y [Databricks](https://community.cloud.databricks.com/).
 
 Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del [dataset](http://aplicaciones3.ecuadorencifras.gob.ec/BIINEC-war/index.xhtml;jsessionid=z3VoCRLGAjTpKeMEWrt0aAdI.undefined)y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear [visualizaciones](https://infogram.com/page/choose-the-right-chart-data-visualization) que muestren de mejor manero los resultados de nuestro análisis al dataset.
 
-## Nota &#x1F538;
+## Nota 
 
 El presente proyecto fue realizado en Databricks community, el cual tienen mucha semejanza con Apache Zepellin variando en algunas sentencias las cuales se indicaran a continuacion.
 
-## Carga del Dataset. &#x1F539;
+## Carga del Dataset. 
 
 **val data = spark** //Todo el dataset se almacena en una variable. 
   
@@ -24,7 +24,7 @@ El presente proyecto fue realizado en Databricks community, el cual tienen mucha
 **.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** //En caso de ser databricks se debe colocar la ruta del archivo almacenado -
 Caso contrario colocar la dirección del archivo del directorio.
 
-## Definir el esquema. &#x1F539;
+## Definir el esquema. 
 //Importacion de la libreria types
 
 import org.apache.spark.sql.types._
@@ -71,7 +71,7 @@ import org.apache.spark.sql.types._
 
       **));**
 
-## Combinar el esquema &#x1F539;
+## Combinar el esquema 
 
 **val data = spark** //Todo el dataset se almacena en una variable. 
   
@@ -84,8 +84,7 @@ import org.apache.spark.sql.types._
 **.option("delimiter","\t")** //Aquí debemos colocar el delimitador de nuestro archivo.
   
 
-## Sentencias. &#x1F539;
-
+## Sentencias. 
 **val** - Nos permite crear una variable
 
 **show()** - Se coloca al final de cada sentencia para mostrar los datos
@@ -152,7 +151,7 @@ import org.apache.spark.sql.types._
 
 **data.groupBy("nombre columna").pivot("nombre columna").max("nombre columna").orderBy("nombre columna").show(false)** - Se agrupa una parte del dataset y se realiza un pivot para combinarlos, se muestra la columna con el valor más alto y se ordena en base a una columna 
 
-## Reemplazar Provincias y Cantones &#x1F539;
+## Reemplazar Provincias y Cantones 
 
 Dentro del dataset nos encontramos con las columnas cantón y provincia las cuales se encuentra únicamente como códigos, esto nos representara un problema a la hora de realizar consultas y visualizaciones, por lo tanto la mejor opción sera reemplazarlos por sus respectivos nombres.
 
@@ -210,7 +209,7 @@ Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opci�
 
 **display(sentencia)** 
  
-## Consultas para la exposición (archivo: Exposicion_final) &#x1F539; 
+## Consultas para la exposición (archivo: Exposicion_final)  
 
 ### Cuantas personas que trabajan para las Fuerzas armadas tienen un  titulo de bachiller?
 
@@ -264,7 +263,7 @@ $"ingreso_laboral".isNull).groupBy("rama_actividad").count.show(false)**
 
 **val por_trabajdores = (trabajadores.count/dataf.count.toDouble)*100** // Realizamos un count de la columna y los dividimos para un count completo del dataset, tambien se debe trasnformar el resultado en double ya que trabajamos con porcentajes.
 
-## Sentencias SQL &#x1F539;
+## Sentencias SQL 
 
 Mediante la sentencia **spark.sql** podemos acceder a realizar consultas SQL dentro de una tabla plana que estará formada por el Dataset.
 
