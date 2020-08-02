@@ -124,6 +124,14 @@ import org.apache.spark.sql.types._
 
 **agg** - Función de agregación
 
+**stddev** - Función para calcular la desviación estándar. 
+
+//En caso de error en la desviación estándar, importar las siguientes librerías
+
+**import org.apache.spark.mllib.stat.{MultivariateStatisticalSummary, Statistics}** 
+
+**import org.apache.spark.sql.functions.{stddev_samp, stddev_pop}** 
+
 ***data.show*** - Mediante esta sentencia podemos mostrar todos los datos del dataset de manera general.(Generalmente se muestran únicamente 20 filas)
 
 ***data.select("nombre de la columna").show*** - Sentencia para seleccionar y mostrar una columna del especifica del dataset.
