@@ -1,43 +1,92 @@
-### Introducción &#x1F534;
+### Introducción &#x1F539;
 Proyecto de análisis y visualización de Programación Avanzada de la carrera de Ciencias de la Computación de la UTPL.
 El principal objetivo del proyecto es el análisis exploratorio de datos (EDA) en base a datos coleccionados referentes a una encuesta del empleo en el Ecuador.
 Dentro del mismo realizamos el análisis mediante herramientas tales como Apache [Spark](https://spark.apache.org/downloads.html), Apache [Scala](https://docs.scala-lang.org/es/tour/tour-of-scala.html), [Zepellin](https://zeppelin.apache.org/) y [Databricks](https://community.cloud.databricks.com/).
 
 Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del [dataset](http://aplicaciones3.ecuadorencifras.gob.ec/BIINEC-war/index.xhtml;jsessionid=z3VoCRLGAjTpKeMEWrt0aAdI.undefined)y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear [visualizaciones](https://infogram.com/page/choose-the-right-chart-data-visualization) que muestren de mejor manero los resultados de nuestro análisis al dataset.
-### Carga del Dataset. &#x1F534;
-**val data = spark** -
-Creación de una variable para comenzar la carga del dataset
+### Carga del Dataset. &#x1F539;
 
-**.read** - 
-Se utiliza el método *read* para leer el archivo.
+**val data = spark** //Todo el dataset se almacena en una variable. 
+  
+**.read //read** para la lectura del archivo.
  
-**.option("InferSchema","true")** -
-Se procede a enviar varias opciones para la lectura del archivo, en este caso se procede a inferir el esquema.
+**.option("InferSchema","true")** // Este linea nos permite inferir el esquema.
+ 
+**.option("header","true")** //Esta opcion permite aparecer las cabeceras de columna.
+  
+**.option("delimiter","\t")** //Aqui debemos colocar el delimitador de nuestro archivo.
+  
+**.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** //En caso de ser databricks se debe colocar la ruta del archivo almacenado -
+Caso contrario colocar la dirección del archivo del directorio.
 
-**.option("header","true")** -
-Mediante esta linea aparecerán los títulos de cada columna en la carga del archivo.
+### Definir el esquema. &#x1F539;
+//Importacion de la libreria types
 
-**.option("delimiter","\t")** - 
-Especificamos como se encuentra delimitado el archivo para evitar errores en la carga del archivo ya sea una ',' , ';' o un espacio(\t).
+import org.apache.spark.sql.types._
 
-**.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** -
-Finalmente colocamos la dirección donde se encuentra almacenado el archivo
+// El esquema se alamcena en una variable
 
-### Definir el esquema. &#x1F534;
+**val myDataSchema = StructType(**
 
-***import org.apache.spark.sql.types._***
+  **Array(** // Se defienen los nombres de la columna y su tipo de dato acompañado de la palabra True  
 
-***val myDataSchema = StructType(Array(***
+        **StructField("id", IntegerType, true),** //IntegerType para datos enteros.
 
-***StructField("id", IntegerType, true),***
+        **StructField("anio", IntegerType, true),**
 
-### Combinar el esquema &#x1F534;
+        **StructField("mes", IntegerType, true),**
 
-.schema(myDataSchema)
+        **StructField("provincia", IntegerType, true),**
 
-### Sentencias. &#x1F534;
-***data.show*** - 
-Mediante esta sentencia podemos mostrar todos los datos del dataset de manera general.
+        **StructField("canton", IntegerType, true),**
+
+        **StructField("area", StringType, true),** // StringType para datos tipo cadena
+
+        **StructField("genero", StringType, true),**
+
+        **StructField("edad", IntegerType, true),**
+
+        **StructField("estado", StringType, true),**
+
+        **StructField("nivel_de_instruccion", StringType, true),**
+
+        **StructField("etnia", StringType, true),**
+
+        **StructField("ingreso_laboral", IntegerType, true),**
+
+        **StructField("condicion_actividad", StringType, true),**
+
+        **StructField("sectorizacion", StringType, true),**
+
+        **StructField("grupo_ocupacion", StringType, true),**
+
+        **StructField("rama_actividad", StringType, true),**
+
+        **StructField("factor_expansion", DoubleType, true)** // DoubleType para datos decimales.
+
+      **));**
+
+### Combinar el esquema &#x1F539;
+
+**val data = spark** //Todo el dataset se almacena en una variable. 
+  
+**.read //read** para la lectura del archivo.
+ 
+**.schema(myDataSchema)** // Colocamos esta opción para juntar el dataset y el esquema creado por el usuario.
+ 
+**.option("header","true")** //Esta opción permite aparecer las cabeceras de columna.
+  
+**.option("delimiter","\t")** //Aquí debemos colocar el delimitador de nuestro archivo.
+  
+
+### Sentencias. &#x1F539;
+**show()** - Se coloca al final de cada sentencia para mostrar los datos
+
+**show(false)** - Muestra todo la longitud de los datos
+
+**show("insertar numero")** - Nos permitira visualizar  
+
+***data.show*** - Mediante esta sentencia podemos mostrar todos los datos del dataset de manera general.(Generalmente se muestran únicamente 20 filas)
 
 ***data.select("nombre de la columna").show*** - Sentencia para seleccionar y mostrar una columna del especifica del dataset.
 
