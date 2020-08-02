@@ -1,10 +1,10 @@
-### Introducción &#x1F539;
+## Introducción &#x1F539;
 Proyecto de análisis y visualización de Programación Avanzada de la carrera de Ciencias de la Computación de la UTPL.
 El principal objetivo del proyecto es el análisis exploratorio de datos (EDA) en base a datos coleccionados referentes a una encuesta del empleo en el Ecuador.
 Dentro del mismo realizamos el análisis mediante herramientas tales como Apache [Spark](https://spark.apache.org/downloads.html), Apache [Scala](https://docs.scala-lang.org/es/tour/tour-of-scala.html), [Zepellin](https://zeppelin.apache.org/) y [Databricks](https://community.cloud.databricks.com/).
 
 Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que nos permitirán adentrarnos dentro del [dataset](http://aplicaciones3.ecuadorencifras.gob.ec/BIINEC-war/index.xhtml;jsessionid=z3VoCRLGAjTpKeMEWrt0aAdI.undefined)y obtener resultados interesantes, Los resultados esperados se crearan a partir del análisis tanto las columnas con datos categóricos y datos numéricos para posteriormente crear [visualizaciones](https://infogram.com/page/choose-the-right-chart-data-visualization) que muestren de mejor manero los resultados de nuestro análisis al dataset.
-### Carga del Dataset. &#x1F539;
+## Carga del Dataset. &#x1F539;
 
 **val data = spark** //Todo el dataset se almacena en una variable. 
   
@@ -19,7 +19,7 @@ Realizaremos el análisis exploratorio mediante sentencias en lenguaje Scala que
 **.csv("/FileStore/tables/Datos_ENEMDU_PEA_v2.csv")** //En caso de ser databricks se debe colocar la ruta del archivo almacenado -
 Caso contrario colocar la dirección del archivo del directorio.
 
-### Definir el esquema. &#x1F539;
+## Definir el esquema. &#x1F539;
 //Importacion de la libreria types
 
 import org.apache.spark.sql.types._
@@ -66,7 +66,7 @@ import org.apache.spark.sql.types._
 
       **));**
 
-### Combinar el esquema &#x1F539;
+## Combinar el esquema &#x1F539;
 
 **val data = spark** //Todo el dataset se almacena en una variable. 
   
@@ -79,12 +79,45 @@ import org.apache.spark.sql.types._
 **.option("delimiter","\t")** //Aquí debemos colocar el delimitador de nuestro archivo.
   
 
-### Sentencias. &#x1F539;
+## Sentencias. &#x1F539;
+
+**val** - Nos permite crear una variable
+
 **show()** - Se coloca al final de cada sentencia para mostrar los datos
 
 **show(false)** - Muestra todo la longitud de los datos
 
-**show("insertar numero")** - Nos permitira visualizar  
+**show("insertar numero")** - Nos permitirá visualizar un numero exacto de filas
+
+**count()** - Nos permite realizar un conteo
+
+**avg()** - Promedio de una columna(Numérica)
+
+**max()** - Resultado máximo.
+
+**min()** - Resultado mínimo.
+
+**toDouble** - Convertir Integer a Double 
+
+**where($"condición" '===' o '<=' o '>=)** - Nos permite realizar condicionales.
+
+**isNull** - Nos permite seleccionar datos nulos. 
+
+**groupBy("")** - Nos permite agrupar filas comunes
+
+**orderBy("")** - Nos permite ordenar las filas en base a una columna
+
+**orderBy("count")** - Nos permite ordenar las filas en base al numero de conteo de una fila.  
+
+**orderBy(desc("nombre de la columna"))** - Nos permite ordenar las filas de manera descendente en base a la columna seleccionada
+
+**import org.apache.spark.sql.functions._** -- En caso de error con el comando desc, importar esta librería en Databricks
+
+**stat.crosstab** - Nos permite combinar dos tablas del dataset (únicamente 2)
+
+**pivot** - Función similar al crosstab pero nos permite combinar más de dos columnas. 
+
+**agg** - Función de agregación
 
 ***data.show*** - Mediante esta sentencia podemos mostrar todos los datos del dataset de manera general.(Generalmente se muestran únicamente 20 filas)
 
@@ -101,6 +134,22 @@ import org.apache.spark.sql.types._
 ***data.groupBy("nombre de la columna").count().sort(desc("nombre de la columna")).show(false)*** - Sentencia para agrupar las filas que tienen los mismos valores, contar cada unos de los datos  y ordenarlos de manera descendente en base a la columna seleccionada del dataset.
 
 ***val dfIngresoLaboral = data.select("nombre columna").where($"nombre columna".isNotNull)*** - Crear una variable para formar un nuevo Dataset.
+
+**data.stat.crosstab("nombre columna","nombre columna").orderBy("nombre columna").show(false)** - Junta dos columnas del dataset, las ordena en base a una columna y muestra toda la longitud de los datos
+
+**data.groupBy("nombre columna").pivot("nombre columna").max("nombre columna").orderBy("nombre columna").show(false)** - Se agrupa una parte del dataset y se realiza un pivot para combinarlos, se muestra la columna con el valor más alto y se ordena en base a una columna 
+
+## Reemplazar Provincias y Cantones
+
+Dentro del dataset nos encontramos con las columnas cantón y provincia las cuales se encuentra únicamente como códigos, esto nos representara un problema a la hora de realizar consultas y visualizaciones, por lo tanto la mejor opción sera reemplazarlos por sus respectivos nombres.
+
+**1-** Realizamos los mismos paso desde lectura hasta la carga del Dataset.
+
+Como no disponemos informacion sobre los codigos y sus nombres deberemos encontralos [aqui](http://web.educacion.gob.ec/CNIE/pdf/Anexo%20con%20Codificacion.pdf) y deberemos exportar esos datos a un excel referente a los nombres y codigos.   
+
+## Consultas para la exposición (archivo: Exposicion_final) &#x1F539; 
+
+
 
 
 
