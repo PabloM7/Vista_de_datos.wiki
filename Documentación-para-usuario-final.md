@@ -12,15 +12,15 @@ De esta gráfica pudimos reforzar la afirmación de la consulta al ver que adema
 ### ¿Los trabajadores agrícolas y ganaderos tienen una buena remuneración por su trabajo?
 Dada la situación del país nos hemos dado cuenta de la importancia que tienen estas profesiones para el ámbito económico y sustancial, así que a partir de eso indagamos el numero de trabajadores que ganan más del actual salario básico (resultado:25704). 
 
-![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/d2b206da-b704-453b-82e7-d0db6bb29da8.jpg)
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/ingreso%20mayor%20al%20salario%20basico.jpg)
 
 Sin embargo como ya observamos en los datos proporcionados, esto es apenas la cuarta parte en comparación a los trabajadores que tienen un ingreso menor al salario básico(resultado:104432).
 
-![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/de6fbe16-5228-4a54-98b1-6fd73bbcb8a8.jpg)
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/ingreso%20menor%20al%20salario%20basico.jpg)
 
 Pero tras pudimos observar una inconsistencia en los datos, la suma de los resultados obtenidos era menor al total de encuestados que se dedican a esta rubrica de trabajo, por lo cual también buscamos aquellos que no poseen un salario fijo(resultado:63849).
 
-![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/b2ef91a9-8cbb-4197-ae1e-b04cad131c7d.jpg)
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/sin%20ingresos%20fijos.jpg)
 
 De estos tres resultados obtenidos y tras recalcar su importancia sus trabajos llegamos a la conclusión de que pese a la gran dependencia que les tenemos no son remunerados como se deben.
 
