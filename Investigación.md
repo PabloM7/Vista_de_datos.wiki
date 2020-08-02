@@ -40,7 +40,9 @@ El proyecto Spark fue iniciado por Matei Zaharia en la Universidad de California
 Según (Rue, 2019) nos menciona : 
 ### "El objetivo de este análisis es explorar, describir, resumir y visualizar la naturaleza de los datos recogidos en las variables aleatorias del proyecto o investigación de interés, mediante la aplicación de técnicas simples de resumen de datos y métodos gráficos sin asumir asunciones para su interpretación."
 El EDA es un previo e imprescindible a la hora de comprender los datos con los cuales se trabajará e implementar un metodología acorde al proyecto o trabajo.
-
+El EDA es el tratamiento estadístico al que se someten las muestras recogidas durante un proceso de investigación en cualquier campo científico, este medio es factible para adentrarse en el mundo informático ya que facilita el tratamiento de grandes cantidades de datos.
+Cambien podemos asociar al EDA a las bases de datos debido a que al tratarse de una gran cantidad de información, los sistemas de base de datos son capaces de facilitar la manipulación de los mismos.
+El EDA se utiliza para ver lo que los datos pueden decirnos antes de la tarea de modelación. No es fácil mirar una columna de números o una hoja de cálculo y determinar las características importantes de los datos. Puede ser una labor tediosa, larga y no sencilla la de derivar conocimientos observando números sencillos. Por lo tanto se han ideado técnicas de análisis exploratorio de datos como ayuda en esta situación.  
 ![](https://lh3.googleusercontent.com/proxy/Ig_aiVCzsLmD3afIWWFmHsJI6p33Soov7kTSYhWo5NSp42fUireIApN7kmccd_D4qqxHbxHjPfcd_fk0Q0Mvtxx9tL2gb42IN7BjloC3RUZcBacKJar1Hpvw2ukEfcc2G2lMA1piAltxJFeNCEK5dKE)
 
 # Referencias 
