@@ -10,7 +10,19 @@ Tras la realización de esta consulta decidimos obtener todos los niveles de ins
 De esta gráfica pudimos reforzar la afirmación de la consulta al ver que ademas de un titulo de bachiller tienen otros tipos de instrucción mas avanzados, siendo ademas muy pocos los que poseen un bajo nivel de instrucción. 
 
 ### ¿Los trabajadores agrícolas y ganaderos tienen una buena remuneración por su trabajo?
-Dada la situación del país nos hemos dado cuenta de la importancia que tienen estas profesiones para el ámbito económico y sustancial, así que a partir de eso indagamos el numero de trabajadores que ganan más del actual salario básico (resultado:25704) sin embargo como ya observamos en los datos proporcionados, esto es apenas la cuarta parte en comparación a los trabajadores que tienen un ingreso menor al salario básico(resultado:104432), pero tras pudimos observar una inconsistencia en los datos, la suma de los resultados obtenidos era menor al total de encuestados que se dedican a esta rubrica de trabajo, por lo cual también buscamos aquellos que no poseen un salario fijo(resultado:63849),de estos tres resultados obtenidos y tras recalcar su importancia sus trabajos llegamos a la conclusión de que pese a la gran dependencia que les tenemos no son remunerados como se deben.
+Dada la situación del país nos hemos dado cuenta de la importancia que tienen estas profesiones para el ámbito económico y sustancial, así que a partir de eso indagamos el numero de trabajadores que ganan más del actual salario básico (resultado:25704). 
+
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/d2b206da-b704-453b-82e7-d0db6bb29da8.jpg)
+
+Sin embargo como ya observamos en los datos proporcionados, esto es apenas la cuarta parte en comparación a los trabajadores que tienen un ingreso menor al salario básico(resultado:104432).
+
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/de6fbe16-5228-4a54-98b1-6fd73bbcb8a8.jpg)
+
+Pero tras pudimos observar una inconsistencia en los datos, la suma de los resultados obtenidos era menor al total de encuestados que se dedican a esta rubrica de trabajo, por lo cual también buscamos aquellos que no poseen un salario fijo(resultado:63849).
+
+![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/b2ef91a9-8cbb-4197-ae1e-b04cad131c7d.jpg)
+
+De estos tres resultados obtenidos y tras recalcar su importancia sus trabajos llegamos a la conclusión de que pese a la gran dependencia que les tenemos no son remunerados como se deben.
 
 ### ¿Cual es la provincia que mas participantes aporta a la encuesta?
 El resultado obtenido fue la provincia del Guayas, tras una breve investigación también averiguamos que es la provincia más poblada del Ecuador con  casi 25% de los habitantes totales del país, con esta información decidimos que vale la pena centrar algunas consultas en torno a esta provincia. La base de este razonamiento es que al tener un mayor numero de datos con los cuales trabajar, podemos incrementar la consistencia y variedad de los resultados obtenidos.
