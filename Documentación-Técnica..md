@@ -256,6 +256,31 @@ $"ingreso_laboral".isNull).groupBy("rama_actividad").count.show(false)**
 
 **val por_trabajdores = (trabajadores.count/dataf.count.toDouble)*100** // Realizamos un count de la columna y los dividimos para un count completo del dataset, tambien se debe trasnformar el resultado en double ya que trabajamos con porcentajes.
 
+## Sentencias SQL &#x1F539;
 
+Mediante la sentencia **spark.sql** podemos acceder a realizar consultas SQL dentro de una tabla plana que estará formada por el Dataset.
+
+//Creamos una vista temporal
+
+**data.createOrReplaceTempView("SQL_TABLE")** // El nombre puede ser de la elección del usuario.
+
+Y de esa manera podremos acceder a las consultas SQL
+
+//Emplear SQL y métodos spark/dataframe
+
+**spark.sql("""**
+    
+      **SELECT estado_civil, sum(ingreso_laboral)**
+   
+      **FROM SQL_TABLE**
+   
+      **GROUP BY condicion_actividad**
+
+**""")**
+    **.where ("condicion_actividad like '%e%'")**
+
+    **.where("`sum(ingreso_laboral)` < 4500000")**
+
+    **.show(false)**
 
 
