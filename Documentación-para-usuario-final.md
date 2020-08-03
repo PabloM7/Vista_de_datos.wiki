@@ -24,21 +24,13 @@ Pero tras pudimos observar una inconsistencia en los datos, la suma de los resul
 
 De estos tres resultados obtenidos y tras recalcar su importancia sus trabajos llegamos a la conclusión de que pese a la gran dependencia que les tenemos no son remunerados como se deben.
 
-Tras presentar esta información decidimos analizar estos mismos datos, pero a través de los años, de lo cual pudimos obtener las siguientes graficas:
+Tras presentar esta información decidimos analizar estos mismos datos, pero a través de los años, de lo cual pudimos obtener las siguientes gráficas:
 
-Ingresos mayores al salario básico a través de los años:
-
-![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/ingreso%20mayor%20al%20salario%20basico%20al%20pasar%20de%20los%20a%C3%B1os.jpg)
-
-Ingresos menores al salario básico a través de los años:
-
-![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/ingreso%20menor%20al%20salario%20basico%20al%20pasar%20de%20los%20a%C3%B1os.jpg)
-
-Ingresos nulos a través de los años:
+Ingresos de trabajadores sin sueldo fijo a través de los años:
 
 ![](https://github.com/PabloM7/Vista_de_datos/blob/master/Visualizaciones%20-%20Anexos/Ingresos%20nulos%20al%20pasar%20de%20los%20a%C3%B1os.jpg)
 
-De la obtencion de estos resultados,
+De la obtención de esta gráfica podemos observar una estabilidad en cuanto a números con la excepción del año 2017 en cual vemos un incremento drástico de trabajadores en esta condición para regresar a la normalidad en el año 2018 y presentar un incremento gradual en el año 2019, para el año 2020 deducimos que esta se registrara un gran incremento dada la situación actual del país, ya que si bien este sector es importante el sector mas beneficiado será el privado por lo cual existe una gran probabilidad de que estos números incrementen de manera drástica.       
 
 ### ¿Cual es la provincia que mas participantes aporta a la encuesta?
 El resultado obtenido fue la provincia del Guayas, tras una breve investigación también averiguamos que es la provincia más poblada del Ecuador con  casi 25% de los habitantes totales del país, con esta información decidimos que vale la pena centrar algunas consultas en torno a esta provincia. La base de este razonamiento es que al tener un mayor numero de datos con los cuales trabajar, podemos incrementar la consistencia y variedad de los resultados obtenidos.
