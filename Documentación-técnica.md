@@ -209,9 +209,9 @@ Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opci�
 
 **display(sentencia)** 
  
-## Consultas para la exposición (archivo: Exposicion_final)  
+## Consultas para la exposición (archivo:Final)
 
-### Cuantas personas que trabajan para las Fuerzas armadas tienen un  titulo de bachiller?
+### Cuantas personas que trabajan para las Fuerzas armadas tienen un  titulo de bachiller?  
 
 //Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
 
@@ -223,7 +223,17 @@ Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opci�
 
 **fuerzas.where($"grupo_ocupacion" === "10 - Fuerzas Armadas" && $"nivel_de_instruccion" ==="06 - Secundaria").groupBy("grupo_ocupacion").count.show(false)**
 
-### Cuantas personas dedicadas a la Agricultura, ganadería caza y silvicultura y pesca tienen ingresos mayores al salario básico?
+### Visualización 
+
+val fuerzas2 = data.select("grupo_ocupacion","nivel_de_instruccion").where($"grupo_ocupacion" === "10 - Fuerzas Armadas")**//Seleccion del nuevo Dataframe
+
+**fuerzas2.groupBy("nivel_de_instruccion").count.sort(desc("count")).show(false) //Se agrupa por el nivel de instruccion y se realiza el conteno para ordenarlo de manera descendente
+
+**display(fuerzas2.groupBy("nivel_de_instruccion").pivot("grupo_ocupacion").count.orderBy("nivel_de_instruccion"))//Uso de la funcion display para crear las visualizaciones**
+
+### ¿Los trabajadores agrícolas y ganaderos tienen una buena remuneración por su trabajo?
+
+//Ingreso laboral de trabajadores mayor al salario basico
 
 //Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
 
@@ -235,9 +245,21 @@ Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opci�
 
 **ramas.where($"rama_actividad" === "01 - A. Agricultura, ganadería caza y silvicultura y pesca"&& $"ingreso_laboral" >= 400).groupBy("rama_actividad").count.show(false)**
 
-### Cuantas personas dedicadas a la Agricultura, ganadería caza y silvicultura y pesca no tienen ingreso laboral fijo?
+### Ingreso laboral de trabajadores menor al salario básico
 
 //Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val ramas = data.select("rama_actividad","ingreso_laboral")**
+
+//Aplicamos un condicional where para seleccionar la agricultura y el nivel de ingreso
+
+//Agrupamos por rama_actividad y realizamos un count para obtener el resultado.
+
+**ramas.where($"rama_actividad" === "01 - A. Agricultura, ganadería caza y silvicultura y pesca"&& $"ingreso_laboral" < 400).groupBy("rama_actividad").count.show(false)**
+
+### Trabajadores sin ingreso laboral fijo
+
+//Seleccionamos la columnas con las que trabajaremos para crear un nuevo dataframe
 
 **val ramas = data.select("rama_actividad","ingreso_laboral")**
 
@@ -248,20 +270,44 @@ Similar a la función (z.show) de Apache Zeppelin en Databricks tenemos la opci�
 **ramas.where($"rama_actividad" === "01 - A. Agricultura, ganadería caza y silvicultura y pesca"&& 
 $"ingreso_laboral".isNull).groupBy("rama_actividad").count.show(false)**
 
-### Cual es la provincia con más participantes dentro de la encuesta?
+### Visualización 
 
-////Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+//Se requieren dos variables porque es necesario colocar varios condicionales
 
-**val encuesta = dataf.select("id","nombreprov")**
+**val empleados = dataf.select("rama_actividad","anio","ingreso_laboral").where($"rama_actividad"==="01 - A. Agricultura, ganadería caza y silvicultura y pesca")**
 
-//Agrupamos el dataframe con nombreprovincia y realizamos un count junto al numero de id
+**val empleados2 = empleados.where($"ingreso_laboral".isNull)**//Condicion para mostrar los datos que no tienen sueldo fijo
 
-**encuesta.groupBy("nombreprov").count.orderBy(desc("count")).show(1)** // Con el show(1) mostraremos el resultado más alto al estar en orden descendente.
+**display(empleados2.groupBy("anio").pivot("rama_actividad").count.orderBy("anio"))**//Uso de display para crear la visualizacion 
 
-### Cual es el porcentaje de trabajadores menores a 18 años?
-**val trabajadores = dataf.select("edad").where($"edad"<18)** //Seleccionamos la columna para el dataframe y realizamos un condicional 
+### ¿Cuál es la provincia con más participantes dentro de la encuesta?
 
-**val por_trabajdores = (trabajadores.count/dataf.count.toDouble)*100** // Realizamos un count de la columna y los dividimos para un count completo del dataset, tambien se debe trasnformar el resultado en double ya que trabajamos con porcentajes.
+**val encuesta = dataf.select("nombreprov")//Seleccion de las columnas para el nuevo Dataset**
+
+**encuesta.groupBy("nombreprov").count.orderBy(desc("count"))**.show(1)// Mediante el show(1) solo se nos mostrara la fila más alta
+
+### Visualización
+
+//Seleccionos la columnas con las que trabajaremos para crear un nuevo dataframe
+
+**val encuesta = dataf.select("nombreprov").where($"nombreprov"==="Guayas" || $"nombreprov"==="Pichincha" || $"nombreprov"==="Tungurahua" || 
+$"nombreprov"==="Manabí"|| $"nombreprov"==="Cotopaxi"|| $"nombreprov"==="El Oro" || $"nombreprov"==="Azuay")**
+
+//Agrupamos el dataframe con nombreprovincia, realizamos y ordenamos mediante  un count 
+
+**display(encuesta.groupBy("nombreprov").count.orderBy(desc("count")))** //En este caso se mostraran las 7 provincias que más aportan a la encuesta. 
+
+### ¿Cuantos trabajadores menores de 18 existen en la encuesta y a que se dedican?
+
+**val encuestados = dataf.select("edad").where($"edad"<18)**// Seleccion del nuevo Dataset junto al condicional en la columna edad
+
+**val por_trabajos = (encuestados.count)**//Count para mostrar el total de la consulta
+
+### Visualización 
+
+**val trabajadores = dataf.select("edad","condicion_actividad").where($"edad"<18)**//Seleccionamos la columna para el dataframe y realizamos un condicional 
+
+**display(trabajadores.groupBy("condicion_actividad").pivot("edad").count)**
 
 ## Sentencias SQL 
 
@@ -277,17 +323,48 @@ Y de esa manera podremos acceder a las consultas SQL
 
 **spark.sql("""**
     
-      **SELECT estado_civil, sum(ingreso_laboral)**
+    **SELECT nombreprov as Provincia, count(*)** 
    
-      **FROM SQL_TABLE**
-   
-      **GROUP BY condicion_actividad**
+    **FROM SQL_TABLE**
+    
+    **GROUP BY nombreprov**
 
 **""")**
-    **.where ("condicion_actividad like '%e%'")**
+    
+    **.where ("nombreprov like '%Guayas%'")**
+   
+    **.show(1)**
 
-    **.where("`sum(ingreso_laboral)` < 4500000")**
+//Emplear SQL y métodos spark/dataframe
 
-    **.show(false)**
+**spark.sql("""**
+    
+    **SELECT rama_actividad, Count(*)**
+    
+   **FROM SQL_TABLE**
+    
+   **GROUP BY rama_actividad**
+
+**""")**
+    
+     **.where ("rama_actividad like '%01 - A. Agricultura, ganadería caza y silvicultura y pesca%'")**
+    
+     **.show(false)**
+
+//Emplear SQL y métodos spark/dataframe
+
+**spark.sql("""**
+    
+    **SELECT edad, Count(*)**
+   
+    **FROM SQL_TABLE**
+   
+    **GROUP BY edad**
+
+**""")**
+    
+     **.where("`edad` < 18")**
+    
+     **.show(false)**
 
 
